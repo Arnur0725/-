@@ -4,10 +4,8 @@ setlocal EnableExtensions
  color 0B
  cd /d "%~dp0"
 
- echo ============================================================
- echo             FIFTEEN PUZZLE PRO 6.0
- echo                  WINDOWS BUILD TOOL
- echo ============================================================
+
+ echo             FIFTEEN PUZZLE PRO 6.0               
  echo.
  echo This script compiles Main.cpp into a standalone Windows EXE.
  echo It uses the MinGW-w64 C++ compiler (g++).
@@ -20,9 +18,7 @@ setlocal EnableExtensions
  echo Build type     : GUI application (no console window)
  echo Linking        : Static runtime libraries
  echo.
- echo ------------------------------------------------------------
  echo [1/4] Checking source file...
- echo ------------------------------------------------------------
  if not exist "Main.cpp" (
      echo ERROR: Main.cpp was not found in this folder.
      echo.
@@ -33,9 +29,7 @@ setlocal EnableExtensions
  echo OK: Main.cpp was found.
  echo.
 
- echo ------------------------------------------------------------
  echo [2/4] Searching for the MinGW-w64 compiler...
- echo ------------------------------------------------------------
  set "CXX="
  for /f "delims=" %%G in ('where g++ 2^>nul') do if not defined CXX set "CXX=%%G"
 
@@ -64,9 +58,7 @@ setlocal EnableExtensions
  )
  echo.
 
- echo ------------------------------------------------------------
  echo [3/4] Building the game...
- echo ------------------------------------------------------------
  echo Command options:
  echo   -std=c++17  Use the C++17 language standard
  echo   -municode   Use the Unicode Windows entry point
@@ -87,18 +79,14 @@ setlocal EnableExtensions
  )
  echo.
 
- echo ------------------------------------------------------------
  echo [4/4] Verifying the output file...
- echo ------------------------------------------------------------
  if not exist "FifteenPuzzlePro.exe" (
      echo ERROR: The compiler reported success, but the EXE was not found.
      goto :failed
  )
  for %%F in ("FifteenPuzzlePro.exe") do echo EXE size: %%~zF bytes
  echo.
- echo ============================================================
  echo                  BUILD SUCCESSFUL!
- echo ============================================================
  echo.
  echo Your game is ready:
  echo   %CD%\FifteenPuzzlePro.exe
@@ -114,9 +102,7 @@ setlocal EnableExtensions
 
 :failed
  echo.
- echo ============================================================
  echo                    BUILD FAILED
- echo ============================================================
  echo Fix the issue shown above, then run build.bat again.
  echo.
  pause
