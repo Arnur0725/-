@@ -7,7 +7,6 @@
 
 [Project]
 name = FifteenPuzzlePro
-version = 6.0
 source_file = Main.cpp
 language = C++
 cpp_standard = C++17
